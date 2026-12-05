@@ -3,10 +3,10 @@
 **A mesh-network routing simulator in C++ — Dijkstra on a hand-written binary min-heap — compiled to
 WebAssembly and run in the browser.**
 
-[![CI](https://github.com/OWNER/REPO/actions/workflows/ci.yml/badge.svg)](.github/workflows/ci.yml)
+[![CI](https://github.com/KAUNAIN018-cui/Packet-Routing-Simulator/actions/workflows/ci.yml/badge.svg)](https://github.com/KAUNAIN018-cui/Packet-Routing-Simulator/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
-> **Live demo:** not deployed yet. <!-- TODO after first Vercel deploy: add URL, and replace OWNER/REPO in the CI badge. -->
+> **Live demo:** not deployed yet. <!-- TODO after first Vercel deploy: add URL. -->
 
 ## Introduction
 
