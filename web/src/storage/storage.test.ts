@@ -137,7 +137,7 @@ describe('export / import', () => {
   it('strips unknown fields and does not pollute prototypes', async () => {
     const json = `{"version":1,"runs":[{"__proto__":{"polluted":true},"constructor":{"prototype":{"polluted":true}},"evil":"<script>","name":"x","nodeCount":3,"seed":1,"packets":[],"metrics":{"totalPackets":0,"averageLatencyMs":0,"nodeTraffic":[0,0,0],"extra":1}}]}`;
     expect(await importRuns(json)).toBe(1);
-    const [run] = await listRuns();
+    const run = (await listRuns())[0]!;
     expect(Object.keys(run).sort()).toEqual(['createdAt', 'id', 'metrics', 'name', 'nodeCount', 'packets', 'seed']);
     expect(Object.keys(run.metrics).sort()).toEqual(['averageLatencyMs', 'nodeTraffic', 'totalPackets']);
     expect(({} as Record<string, unknown>).polluted).toBeUndefined();
@@ -146,7 +146,7 @@ describe('export / import', () => {
   it('replaces malformed ids and dates', async () => {
     const run = { ...sample(), id: '../../etc', createdAt: 'yesterday' };
     expect(await importRuns(exportOf([run]))).toBe(1);
-    const [saved] = await listRuns();
+    const saved = (await listRuns())[0]!;
     expect(saved.id).not.toBe('../../etc');
     expect(saved.id).toMatch(/^[0-9a-f-]{36}$/);
     expect(Number.isNaN(Date.parse(saved.createdAt))).toBe(false);

@@ -62,7 +62,12 @@ function openDb(): Promise<IDBDatabase> {
       return;
     }
     req.onupgradeneeded = (e) => {
-      for (let v = e.oldVersion; v < DB_VERSION; v++) MIGRATIONS[v](req.result);
+      for (let v = e.oldVersion; v < DB_VERSION; v++) {
+        const migrate = MIGRATIONS[v];
+        // Throwing aborts the upgrade transaction, so open fails instead of leaving a half-built schema.
+        if (!migrate) throw new Error(`No migration from schema version ${v}`);
+        migrate(req.result);
+      }
     };
     req.onsuccess = () => {
       const db = req.result;
