@@ -11,7 +11,7 @@ WebAssembly and run in the browser.**
 ## Introduction
 
 This project started as the final project for a Data Structures and Algorithms course: a single
-C++ console program, [`ProjectCodeNetworkPacketSimulation.cpp`](ProjectCodeNetworkPacketSimulation.cpp),
+C++ console program, [`ProjectCodeNetworkPacketSimulation.cpp`](https://github.com/KAUNAIN018-cui/Packet-Routing-Simulator/blob/1799019/ProjectCodeNetworkPacketSimulation.cpp),
 that simulates packets moving through a small mesh network. It builds the network as an adjacency
 matrix with random link latencies, computes shortest-path routes with Dijkstra's algorithm, queues
 packets by latency and reports routing metrics.
@@ -113,7 +113,6 @@ them and fails if the committed copy is out of date.
 ├── docs/
 │   └── ARCHITECTURE.md      # contract: folders, Engine API, Storage API, commands
 ├── .github/workflows/ci.yml # engine, wasm and web checks
-├── ProjectCodeNetworkPacketSimulation.cpp  # original program (moves into engine/)
 ├── vercel.json              # static deploy config and security headers
 ├── CHANGELOG.md
 ├── CONTRIBUTING.md
@@ -130,14 +129,15 @@ them and fails if the committed copy is out of date.
   WebAssembly files after changing the engine (use the `EMSDK_VERSION` pinned in
   [`ci.yml`](.github/workflows/ci.yml))
 
-### Original console program
+### Console program
 
-Build it with a C++17 compiler, for example:
+The original console menu lives on as the engine CLI. After the native build below:
 
 ```bash
-g++ -std=c++17 -o packet-sim ProjectCodeNetworkPacketSimulation.cpp
-./packet-sim
+./engine/build/netsim 5 2025   # [nodes=5] [seed=1]
 ```
+
+The original single-file program is kept in the [first commit](https://github.com/KAUNAIN018-cui/Packet-Routing-Simulator/blob/1799019/ProjectCodeNetworkPacketSimulation.cpp).
 
 ### Engine (native build and tests)
 

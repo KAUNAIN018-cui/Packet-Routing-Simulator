@@ -32,13 +32,16 @@ jobs:
       - uses: mymindstorm/setup-emsdk@v14
         with:
           version: ${{ env.EMSDK_VERSION }}
+      - name: Fingerprint the committed build
+        run: node engine/wasm/fingerprint.mjs web/public/engine/engine.js > "$RUNNER_TEMP/committed.txt"
       - name: Build WebAssembly
         run: bash engine/build-wasm.sh
-      - name: Fail if committed build differs
+      # Emscripten output is not byte-identical across OSes, so compare behaviour, not bytes.
+      - name: Fail if committed build behaves differently
         run: |
-          if [ -n "$(git status --porcelain -- web/public/engine)" ]; then
+          node engine/wasm/fingerprint.mjs web/public/engine/engine.js > "$RUNNER_TEMP/fresh.txt"
+          if ! diff -u "$RUNNER_TEMP/committed.txt" "$RUNNER_TEMP/fresh.txt"; then
             echo "::error::web/public/engine/ is out of date. Run 'bash engine/build-wasm.sh' with emsdk $EMSDK_VERSION and commit the result."
-            git status --porcelain -- web/public/engine
             exit 1
           fi
 
