@@ -6,3 +6,23 @@ engine/build/
 !.env.example
 # university report kept local until you decide to publish it
 *.docx
+
+# build output
+web/dist/
+*.o
+*.obj
+*.exe
+*.out
+
+# editors / OS
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
+
+# logs and local tooling
+*.log
+npm-debug.log*
+coverage/
+.vercel
