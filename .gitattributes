@@ -1,0 +1,2 @@
+# Built WASM engine: CI compares these byte-for-byte, so never convert line endings.
+web/public/engine/** -text

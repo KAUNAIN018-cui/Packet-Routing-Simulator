@@ -1,6 +1,6 @@
 import { devEngine } from './devAdapter';
 import { parseEnqueue, parseQueue, parseRoutingTable, parseRun, parseTopology } from './parse';
-import type { Engine, Simulator } from './types';
+import { MAX_NODES, MIN_NODES, type Engine, type Simulator } from './types';
 
 export * from './types';
 export { EngineParseError } from './parse';
@@ -23,6 +23,8 @@ export function wrapModule(mod: RawModule): Engine {
   return {
     kind: 'wasm',
     create(nodeCount, seed): Simulator {
+      // The C++ throw reaches JS as a bare exception pointer, so check here to keep the message readable.
+      if (!Number.isInteger(nodeCount) || nodeCount < MIN_NODES || nodeCount > MAX_NODES) throw new Error(`nodeCount must be ${MIN_NODES}..${MAX_NODES}`);
       const raw = new mod.Simulator(nodeCount, seed >>> 0);
       return {
         topology: () => parseTopology(raw.topologyJson()),

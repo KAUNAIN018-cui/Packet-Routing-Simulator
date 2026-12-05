@@ -15,7 +15,6 @@
     "noEmit": true,
     "types": ["vite/client", "vitest/globals"],
     "paths": {
-      "@/storage": ["./src/storage/index.ts", "./src/storage-fallback/index.ts"],
       "@/*": ["./src/*"]
     }
   },

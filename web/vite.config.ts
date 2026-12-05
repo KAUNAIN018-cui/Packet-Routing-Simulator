@@ -1,23 +1,31 @@
 /// <reference types="vitest/config" />
-import { existsSync } from 'node:fs';
+import { createReadStream, existsSync } from 'node:fs';
+import { basename } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import react from '@vitejs/plugin-react';
-import { defineConfig } from 'vite';
+import { defineConfig, type Plugin } from 'vite';
 
 const src = fileURLToPath(new URL('./src', import.meta.url));
-// shortcut: until the storage branch is merged, `@/storage` resolves to a fallback that
-// rejects every call. Delete src/storage-fallback/ once web/src/storage/ exists on main.
-const storage = existsSync(`${src}/storage/index.ts`)
-  ? `${src}/storage/index.ts`
-  : `${src}/storage-fallback/index.ts`;
+const engineDir = fileURLToPath(new URL('./public/engine', import.meta.url));
+
+// Vite's dev server refuses to let source code import JS from public/, so serve the
+// prebuilt WASM engine as raw static files in dev, like the production build does.
+const serveEngine: Plugin = {
+  name: 'serve-wasm-engine',
+  configureServer(server) {
+    server.middlewares.use('/engine', (req, res, next) => {
+      const file = `${engineDir}/${basename((req.url ?? '').split('?')[0] ?? '')}`;
+      if (!/\.(js|wasm)$/.test(file) || !existsSync(file)) return next();
+      res.setHeader('Content-Type', file.endsWith('.wasm') ? 'application/wasm' : 'text/javascript');
+      createReadStream(file).pipe(res);
+    });
+  },
+};
 
 export default defineConfig({
-  plugins: [react()],
+  plugins: [react(), serveEngine],
   resolve: {
-    alias: [
-      { find: /^@\/storage$/, replacement: storage },
-      { find: /^@\//, replacement: `${src}/` },
-    ],
+    alias: [{ find: /^@\//, replacement: `${src}/` }],
   },
   test: {
     environment: 'jsdom',
