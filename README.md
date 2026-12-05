@@ -8,10 +8,6 @@ WebAssembly and run in the browser.**
 
 > **Live demo:** not deployed yet. <!-- TODO after first Vercel deploy: add URL, and replace OWNER/REPO in the CI badge. -->
 
-> **Status:** this repository is being converted from a university console program into a web app.
-> Items marked _(planned)_ follow the [architecture contract](docs/ARCHITECTURE.md) and will be
-> confirmed once that work is merged.
-
 ## Introduction
 
 This project started as the final project for a Data Structures and Algorithms course: a single
@@ -49,13 +45,13 @@ browser, with no server to run or pay for.
 | Routing table for every source/destination pair | In the original program |
 | Packet queue ordered by latency (max 10 packets) | In the original program |
 | Metrics: total packets, average latency, per-node traffic | In the original program |
-| Interactive console menu | In the original program; kept in the engine CLI _(planned)_ |
-| Configurable node count (2–10) and deterministic topology from a seed | _(planned)_ |
-| Full routing paths, not only path latency | _(planned)_ |
-| Input validation with clear errors (bad node, same source/destination, size ≤ 0, no route, queue full) | _(planned)_ |
-| Engine unit tests (CTest) | _(planned)_ |
-| Browser UI running the engine as WebAssembly | _(planned)_ |
-| Save, list, delete, export and import runs in the browser (IndexedDB) | _(planned)_ |
+| Interactive console menu | In the original program; kept in the engine CLI |
+| Configurable node count (2–10) and deterministic topology from a seed | Done |
+| Full routing paths, not only path latency | Done |
+| Input validation with clear errors (bad node, same source/destination, size ≤ 0, no route, queue full) | Done |
+| Engine unit tests (CTest) | Done |
+| Browser UI running the engine as WebAssembly | Done |
+| Save, list, delete, export and import runs in the browser (IndexedDB) | Done |
 
 ## Tech stack
 
@@ -107,13 +103,13 @@ them and fails if the committed copy is out of date.
 
 ```text
 .
-├── engine/                  # C++17 core library, console CLI, Embind bindings, CMake, tests (planned)
-│   └── build-wasm.sh        # builds web/public/engine/ (planned)
-├── web/                     # Vite + React + TypeScript app (planned)
-│   ├── public/engine/       # committed engine.js + engine.wasm (planned)
+├── engine/                  # C++17 core library, console CLI, Embind bindings, CMake, tests
+│   └── build-wasm.sh        # builds web/public/engine/
+├── web/                     # Vite + React + TypeScript app
+│   ├── public/engine/       # committed engine.js + engine.wasm
 │   └── src/
-│       ├── engine/          # typed wrapper around the WebAssembly module (planned)
-│       └── storage/         # IndexedDB persistence (planned)
+│       ├── engine/          # typed wrapper around the WebAssembly module
+│       └── storage/         # IndexedDB persistence
 ├── docs/
 │   └── ARCHITECTURE.md      # contract: folders, Engine API, Storage API, commands
 ├── .github/workflows/ci.yml # engine, wasm and web checks
@@ -143,19 +139,19 @@ g++ -std=c++17 -o packet-sim ProjectCodeNetworkPacketSimulation.cpp
 ./packet-sim
 ```
 
-### Engine (native build and tests) _(planned)_
+### Engine (native build and tests)
 
 ```bash
 cmake -S engine -B engine/build && cmake --build engine/build && ctest --test-dir engine/build --output-on-failure
 ```
 
-### Engine (WebAssembly) _(planned)_
+### Engine (WebAssembly)
 
 ```bash
 bash engine/build-wasm.sh   # writes web/public/engine/engine.js and engine.wasm
 ```
 
-### Web app _(planned)_
+### Web app
 
 ```bash
 cd web
@@ -163,7 +159,7 @@ npm ci
 npm run dev        # local dev server
 ```
 
-### Tests and checks _(planned)_
+### Tests and checks
 
 These are the commands CI runs:
 
