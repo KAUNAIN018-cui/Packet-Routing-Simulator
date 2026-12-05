@@ -6,7 +6,7 @@ WebAssembly and run in the browser.**
 [![CI](https://github.com/KAUNAIN018-cui/Packet-Routing-Simulator/actions/workflows/ci.yml/badge.svg)](https://github.com/KAUNAIN018-cui/Packet-Routing-Simulator/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
-> **Live demo:** not deployed yet. <!-- TODO after first Vercel deploy: add URL. -->
+> **Live demo:** [packet-routing-simulator.vercel.app](https://packet-routing-simulator.vercel.app)
 
 ## Introduction
 
