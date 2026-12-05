@@ -29,3 +29,6 @@ coverage/
 
 # local Claude Code config
 .claude/
+
+.vercel
+.env*

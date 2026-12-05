@@ -1,0 +1,7 @@
+.claude/
+.vercel/
+.env*
+*.docx
+engine/build/
+web/node_modules/
+web/dist/
