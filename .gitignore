@@ -32,3 +32,6 @@ coverage/
 
 # Vercel CLI link
 .vercel/
+
+# personal CV and interview notes
+PORTFOLIO_NOTES.md
